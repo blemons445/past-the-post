@@ -2,6 +2,10 @@
 
 How Past the Post got to where it is. Each change came from using it on a real internship search.
 
+## 2.4.0 (Nov 27, 2026): Counting visits and uses, plus a Privacy page
+- Page views, sources and key actions (searches started, results back, notes copied, tracker adds) are counted with GoatCounter: no cookies and nothing typed is sent. See Analytics in the README.
+- New Privacy page (footer link) explains what stays in your browser, what goes to Claude or ChatGPT, and what GoatCounter counts.
+
 ## 2.3.0 (Oct 10, 2026): Hiring managers and faster forms
 - Searches now look for the likely hiring manager for each role and flag them; if none is found, a LinkedIn search link fills the gap.
 - Company and Role suggest as you type, from about 9,000 companies and 900 internship titles (public internship listings from SimplifyJobs, plus Nasdaq, NYSE and S&P 500 lists), plus your tracker.

@@ -69,6 +69,15 @@ ANTHROPIC_API_KEY=sk-ant-... npx vercel dev
 python3 -m http.server 8000
 ```
 
+## Analytics
+
+The site counts page views and button clicks with [GoatCounter](https://www.goatcounter.com), which is free, uses no cookies and never sees what anyone types. The dashboard lives at `pastthepost.goatcounter.com` (change the `data-goatcounter` URL in `index.html` if you use a different code).
+
+- **Clicks and sources:** page views for each tab (`/`, `/#try`, `/#tracker`...) with referrers and `utm_` campaigns. Share links like `https://past-the-post.vercel.app/?utm_source=linkedin&utm_campaign=launch`.
+- **Uses:** `run-claude` / `run-chatgpt` (started a search), `results-claude` / `results-chatgpt` / `results-live` (got results back), `paste-failed`, `copy-note`, `open-linkedin-profile`, `add-to-tracker`, `add-all-to-tracker`, `chat-prep`, `copy-skill`, `copy-post-line`, and `out-<site>` for outside links.
+
+Nothing is counted on `localhost`.
+
 ## Credits
 
 Adapted from [Use AI to Meet People at Companies You Want to Work For](https://vault.angussewell.com/resources/88) by Angus the Nontechnical.
