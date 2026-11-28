@@ -59,7 +59,7 @@
   });
 
   // ---------- Routing ----------
-  const ROUTES = ["home", "try", "setup", "run", "tracker", "about", "connect"];
+  const ROUTES = ["home", "try", "setup", "run", "tracker", "about", "connect", "privacy"];
   function route() {
     const name = ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
     document.querySelectorAll(".view").forEach((v) => { v.hidden = v.dataset.view !== name; });

@@ -130,7 +130,7 @@
         <details><summary>Is this a job board?</summary><p>No. Simplify, Intern Insider and others already find jobs. Past the Post starts after you apply and helps you reach the people at those companies.</p></details>
         <details><summary>Does it send messages for me?</summary><p>No. It drafts them and you review and send each one yourself on LinkedIn.</p></details>
         <details><summary>Do I need an account?</summary><p>Not on this site. You need a free Claude or ChatGPT account: Try it fills in a new chat for you, it searches, and you paste the results back here as cards with links and notes. The full skill with Clay connected finds more people if you want to go deeper.</p></details>
-        <details><summary>Where is my data stored?</summary><p>Your tracker lives only in your own browser. When you use Try it, your answers are sent to Claude to run the search and aren't saved by this site. Use Back up on the Tracker page to keep a copy. The site counts visits and button clicks with GoatCounter, which uses no cookies and never sees what you type.</p></details>
+        <details><summary>Where is my data stored?</summary><p>Your tracker lives only in your own browser. When you use Try it, your answers are sent to Claude to run the search and aren't saved by this site. Use Back up on the Tracker page to keep a copy. The site counts visits and button clicks with GoatCounter, which uses no cookies and never sees what you type. See <a href="#privacy">Privacy</a>.</p></details>
         <details><summary>Does it only find alumni?</summary><p>No. Alumni are a great start, but it also looks for people from your hometown, clubs or past jobs, former interns, the team you applied to and the recruiter. It works for any school.</p></details>
       </section>
 
@@ -430,18 +430,35 @@
         </div>
       </div>
     </section>
+    <section class="view prose" data-view="privacy" aria-labelledby="privacy-title" hidden>
+      <h1 id="privacy-title">Privacy</h1>
+      <p class="lede">Past the Post has no accounts and no database. Here is everything that happens to your information. Last updated November 27, 2026.</p>
+      <h2>Your tracker and form answers</h2>
+      <p>Your tracker, checklists and last search are saved only in your own browser (local storage). They never reach this site's server. Clearing your browser data deletes them, so use Back up on the Tracker page to keep a copy.</p>
+      <h2>Running a search</h2>
+      <p><strong>Run free in Claude or ChatGPT</strong> copies a prompt with your answers into a new chat in your own Claude or ChatGPT account. From there, that service's privacy policy applies (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic</a>, <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener">OpenAI</a>). This site doesn't see the chat.</p>
+      <p><strong>Search here</strong> (with an access code) sends your answers through this site's server to Anthropic's Claude API to run the search. They aren't saved by this site. The host, Vercel, keeps standard short-term request logs.</p>
+      <h2>Visit counts</h2>
+      <p>The site uses <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> to count visits and button clicks, so I can see whether people find it useful. It uses no cookies and doesn't store your IP address. It records which page or button was used, the site that sent you (like LinkedIn), your browser and screen size, and your country. It never records names, companies, notes or anything you type.</p>
+      <h2>Other services</h2>
+      <p>Fonts load from Google Fonts, which sees your IP address like any web request. Links to LinkedIn, Claude, ChatGPT, Clay and GitHub follow those sites' own policies once you click them.</p>
+      <h2>What I don't do</h2>
+      <p>No ads, no advertising pixels, no selling or sharing data, and nothing is sent or posted on your behalf. Past the Post isn't meant for children under 13.</p>
+      <h2>Questions</h2>
+      <p>Message me on <a href="https://www.linkedin.com/in/bruce-hinson-713431307" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </section>
   </main>
 
   <footer class="foot">
     <div class="foot-inner">
       <div><a class="brand" href="#home"><img src="assets/icon.svg" alt="" width="24" height="24"><span>Past the Post</span></a><p>Built by Bruce Hinson, Texas A&amp;M.</p></div>
-      <nav aria-label="Footer"><a href="#try">Try it</a><a href="#run">Full skill</a><a href="#tracker">Tracker</a><a href="#about">How it was built</a></nav>
+      <nav aria-label="Footer"><a href="#try">Try it</a><a href="#run">Full skill</a><a href="#tracker">Tracker</a><a href="#about">How it was built</a><a href="#privacy">Privacy</a></nav>
       <nav aria-label="Connect"><a href="https://www.linkedin.com/in/bruce-hinson-713431307" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/blemons445/past-the-post" target="_blank" rel="noopener">GitHub</a><a href="#connect">Connect!</a></nav>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" hidden></div>
   <script data-goatcounter="https://pastthepost.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
-  <script src="assets/app.js?v=8.2"></script>
+  <script src="assets/app.js?v=8.3"></script>
 </body>
 </html>
