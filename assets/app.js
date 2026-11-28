@@ -23,6 +23,24 @@
     toast.timer = setTimeout(() => { t.hidden = true; }, 2000);
   }
 
+  // ---------- Analytics (GoatCounter: no cookies, nothing personal) ----------
+  // Page views count each hash route; events count what people do. Calls made before count.js loads wait in a queue,
+  // and if the script is blocked nothing breaks. Never send names, companies or anything typed into the form.
+  const gcQueue = [];
+  function gc(vars) {
+    const g = window.goatcounter;
+    if (g && typeof g.count === "function") { try { g.count(vars); } catch { /* ignore */ } }
+    else if (gcQueue.length < 50) gcQueue.push(vars);
+  }
+  window.addEventListener("load", () => { const q = gcQueue.splice(0); q.forEach(gc); });
+  const track = (name) => gc({ path: name, title: name, event: true });
+  // Outside links (your LinkedIn, GitHub, Clay signup...) count by site; people's profile links count separately below.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href^='http']");
+    if (!a || a.closest("#t-groups")) return;
+    try { track(`out-${new URL(a.href).hostname.replace(/^www\./, "")}`); } catch { /* ignore */ }
+  });
+
   async function copyText(text, okMsg = "Copied") {
     try { await navigator.clipboard.writeText(text); toast(okMsg); }
     catch { toast("Couldn't copy. Select the text and press Ctrl+C."); }
@@ -53,6 +71,7 @@
     document.title = (name === "home" ? "Past the Post: Meet the people behind your applications" : `${view.textContent} · Past the Post`);
     if (route.ready) { window.scrollTo(0, 0); $("main").focus({ preventScroll: true }); }
     route.ready = true;
+    if (location.hostname !== "localhost") gc({ path: name === "home" ? "/" : `/#${name}`, title: document.title });
     if (name === "try") document.querySelectorAll("#t-groups .note").forEach((n) => n.dispatchEvent(new Event("input")));
   }
   window.addEventListener("hashchange", route);
@@ -104,6 +123,7 @@
   $("copy-skill").addEventListener("click", () => {
     if (!skillText) { toast("The skill is still loading. Try again in a moment."); return; }
     copyText(skillText, "Skill copied. Paste it into a new Claude or ChatGPT chat.");
+    track("copy-skill");
   });
 
   // ---------- Tracker ----------
@@ -216,7 +236,7 @@
     });
   }
 
-  $("copy-post").addEventListener("click", () => copyText($("post-line").textContent));
+  $("copy-post").addEventListener("click", () => { copyText($("post-line").textContent); track("copy-post-line"); });
 
   $("f-date").value = today();
   $("add-form").addEventListener("submit", (e) => {
@@ -457,15 +477,17 @@
     if (inTracker("person", p.name, app.company)) markDone(add, "In tracker");
     copy.addEventListener("click", () => {
       copyText(note.value, "Note copied. Paste it into LinkedIn.");
+      track("copy-note");
       if (trackPerson(p, app)) { trackApp(app); save(); renderTracker(); markDone(add, "In tracker"); }
     });
-    add.addEventListener("click", () => { trackPerson(p, app); trackApp(app); save(); renderTracker(); markDone(add, "In tracker"); toast("Added to your tracker"); });
+    prof.addEventListener("click", () => track("open-linkedin-profile"));
+    add.addEventListener("click", () => { track("add-to-tracker"); trackPerson(p, app); trackApp(app); save(); renderTracker(); markDone(add, "In tracker"); toast("Added to your tracker"); });
     const book = el("button", "btn small ghost", "They said yes: copy times");
     book.type = "button";
     book.addEventListener("click", () => copyText(bookingMessage(p), "Copied a reply offering two times. Edit the times if you need to."));
     const prep = el("button", "btn small ghost", "They replied: prep me");
     prep.type = "button";
-    prep.addEventListener("click", () => openPrep(p, app, prep));
+    prep.addEventListener("click", () => { track("chat-prep"); openPrep(p, app, prep); });
     acts.append(copy, prof, add, book, prep);
     c.append(acts);
     return c;
@@ -574,6 +596,7 @@
     try {
       result = await callApi({ ...fields, code: $("t-code").value.trim() }, logLine);
       result.fields = fields; result.at = Date.now();
+      track("results-live");
       store.set(KEYS.last, result);
       renderResults();
       $("t-results").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -598,6 +621,7 @@
 
   $("t-addall").addEventListener("click", () => {
     if (!result) return;
+    track("add-all-to-tracker");
     let n = 0;
     (result.applications || []).forEach((app) => { trackApp(app); (app.people || []).forEach((p) => { if (trackPerson(p, app)) n++; }); });
     save(); renderTracker(); renderResults();
@@ -757,6 +781,7 @@ End with this last line: **[Back to Past the Post](${backUrl()})**`;
     if (!checkForm()) return;
     // Save first: phones can drop this tab the moment the other app opens.
     store.set(KEYS.pending, { fields, ai: which, at: Date.now() });
+    track(`run-${which}`);
     openAssistant(which, searchPrompt(fields));
     document.querySelectorAll("[data-ai-name]").forEach((n) => { n.textContent = AI[which].name; });
     $("t-paste-step").innerHTML = AI[which].paste
@@ -805,10 +830,12 @@ End with this last line: **[Back to Past the Post](${backUrl()})**`;
     try {
       result = parsePasted(text);
     } catch {
+      track("paste-failed");
       showError("That doesn't look like the results block. Copy the code block at the very end of the chat (it starts with {\"summary\") and paste it again.");
       return;
     }
     result.via = lastAi;
+    track(`results-${lastAi}`);
     store.set(KEYS.pending, null);
     try { result.fields = JSON.parse($("t-paste").dataset.fields || "null") || currentFields(); } catch { result.fields = currentFields(); }
     result.at = Date.now();
